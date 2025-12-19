@@ -1,4 +1,4 @@
-Este tutorial, adaptado de Pokecrystal (https://github.com/pret/pokecrystal/wiki/Password-system), enseña cómo implementar un sistema de contraseña.
+Este tutorial, adaptado de Pokecrystal (https://github.com/pret/pokecrystal/wiki/Password-system), enseña cómo implementar un sistema de contraseña (en construcción, el original está desactualizado y no funciona).
 
 ## Contenidos
 
