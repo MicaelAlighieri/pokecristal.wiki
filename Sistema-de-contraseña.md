@@ -106,7 +106,7 @@ _OakText5::
 	prompt
 
 +Text_PasswordOption::
-+	text "¿Quieres introducir"
++	text "¿Deseas introducir"
 +	line "una contraseña?"
 +	prompt
 ```
