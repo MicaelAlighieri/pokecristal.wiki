@@ -7,7 +7,7 @@ Este tutorial, adaptado de Pokecrystal (https://github.com/pret/pokecrystal/wiki
 
 ## 1. Instalar el panel de contraseña
 
-Si inspeccionamos el archivo [wram.asm](../blob/master/wram.asm), comprobaremos que, además de las variables que sirven para almacenar el nombre del jugador y del rival, hay otras tres que no se usan -- `wMomsName`, `wRedsName`, and `wGreensName`.
+Si inspeccionamos el archivo [wram.asm](../blob/master/wram.asm), comprobaremos que, además de las variables que sirven para almacenar el nombre del jugador y del rival, hay otras tres que no se usan -- `wMomsName`, `wRedsName`, y `wGreensName`.
 
 Este sistema de contraseña utilizará una de ellas para que así podamos meter y guardar las contraseñas.
 
