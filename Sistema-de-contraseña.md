@@ -9,7 +9,7 @@ Este tutorial, adaptado de Pokecrystal (https://github.com/pret/pokecrystal/wiki
 
 Inspecting [wram.asm](../blob/master/wram.asm) reveals that, in addition to the player's and rival's names, there are three unused variables for other custom names-- `wMomsName`, `wRedsName`, and `wGreensName`. The password system takes advantage of this to allow custom inputs.
 
-Abrir el archivo [constants/menu_constants.asm](../blob/master/constants/menu_constants.asm), vamos hasta la línea 119 e implementamos este cambio:
+Abrimos el archivo [constants/menu_constants.asm](../blob/master/constants/menu_constants.asm), vamos hasta la línea 119 e implementamos este cambio:
 
 ```diff
 ; Naming types (see engine/menus/naming_screen.asm)
