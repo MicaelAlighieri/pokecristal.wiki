@@ -7,9 +7,11 @@ Este tutorial, adaptado de Pokecrystal (https://github.com/pret/pokecrystal/wiki
 
 ## 1. Instalar el panel de contraseña
 
-Inspecting [wram.asm](../blob/master/wram.asm) reveals that, in addition to the player's and rival's names, there are three unused variables for other custom names-- `wMomsName`, `wRedsName`, and `wGreensName`. The password system takes advantage of this to allow custom inputs.
+Si inspeccionamos el archivo [wram.asm](../blob/master/wram.asm), comprobaremos que, además de las variables que sirven para almacenar el nombre del jugador y del rival, hay otras tres que no se usan -- `wMomsName`, `wRedsName`, and `wGreensName`.
 
-Abrimos el archivo [constants/menu_constants.asm](../blob/master/constants/menu_constants.asm), vamos hasta la línea 119 e implementamos este cambio:
+Este sistema de contraseña utilizará una de ellas para que así podamos meter y guardar las contraseñas.
+
+Abrimos el archivo [constants/menu_constants.asm](../blob/master/constants/menu_constants.asm) e implementamos este cambio:
 
 ```diff
 ; Naming types (see engine/menus/naming_screen.asm)
@@ -26,10 +28,10 @@ Abrimos el archivo [constants/menu_constants.asm](../blob/master/constants/menu_
 DEF NUM_NAME_TYPES EQU const_value
 ```
 
-Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.asm):
+Abrimos el archivo [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.asm) e implementamos estos cambios:
 
 ```diff
-.Jumptable:
+NamingScreenJumptable:
 ; entries correspond to NAME_* constants
 	dw .Pokemon
 	dw .Player
@@ -43,7 +45,7 @@ Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.
 
 	...
 
-.oTomodachi_no_namae_sutoringu
+.FriendsNameString:
 	db "おともだち　の　なまえは？@"
 
 +.Password:
@@ -54,10 +56,10 @@ Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.
 +	ret
 +
 +.PasswordString:
-+	db "PASSWORD?@"
++	db "¿CONTRASEÑA?@"
 ```
 
-Edit [engine/menus/intro_menu.asm](../blob/master/engine/menus/intro_menu.asm):
+Abrimos el archivo [engine/menus/intro_menu.asm](../blob/master/engine/menus/intro_menu.asm) e implementamos estos cambios:
 
 ```diff
 PlayerProfileSetup:
@@ -87,7 +89,7 @@ PlayerProfileSetup:
 +	text_end
 ```
 
-Edit [data/text/common_2.asm](../blob/master/data/text/common_2.asm):
+Abrimos el archivo [data/text/common_2.asm](../blob/master/data/text/common_2.asm) e implementamos estos cambios:
 
 ```diff
 _OakText5::
@@ -104,8 +106,8 @@ _OakText5::
 	prompt
 
 +Text_PasswordOption::
-+	text "Enter an optional"
-+	line "password?"
++	text "¿Quieres introducir"
++	line "una contraseña?"
 +	prompt
 ```
 
