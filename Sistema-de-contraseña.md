@@ -72,7 +72,7 @@ PlayerProfileSetup:
 +	ret c
 +	
 +	call RotateFourPalettesLeft
-+	call ClearTileMap
++	farcall ClearTileMap
 +	
 +	ld b, NAME_PASSWORD
 +	ld de, wGreensName
